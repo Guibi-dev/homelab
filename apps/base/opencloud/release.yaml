@@ -28,6 +28,63 @@ spec:
                 secretName: tls-certificate
 
         opencloud:
+            config:
+                # The chart replaces its generated CSP when this value is set.
+                csp: |
+                    directives:
+                        child-src:
+                            - "'self'"
+                        connect-src:
+                            - "'self'"
+                            - "blob:"
+                            - "https://raw.githubusercontent.com/opencloud-eu/awesome-apps/"
+                            - "https://update.opencloud.eu/"
+                            - "https://companion.opencloud.test/"
+                            - "wss://companion.opencloud.test/"
+                            - "https://auth.guibi.dev/"
+                            - "https://packages.typst.org"
+                            - "https://raw.githubusercontent.com/google/fonts/"
+                            - "https://raw.githubusercontent.com/typst/typst-assets/"
+                        default-src:
+                            - "'none'"
+                        font-src:
+                            - "'self'"
+                        frame-ancestors:
+                            - "'self'"
+                        frame-src:
+                            - "'self'"
+                            - "blob:"
+                            - "https://embed.diagrams.net/"
+                            - "https://collabora.guibi.dev/"
+                            - "https://docs.opencloud.eu"
+                            - "https://auth.guibi.dev/"
+                        img-src:
+                            - "'self'"
+                            - "data:"
+                            - "blob:"
+                            - "https://raw.githubusercontent.com/opencloud-eu/awesome-apps/"
+                            - "https://collabora.guibi.dev/"
+                        manifest-src:
+                            - "'self'"
+                        media-src:
+                            - "'self'"
+                            - "blob:"
+                        object-src:
+                            - "'self'"
+                            - "blob:"
+                        script-src:
+                            - "'self'"
+                            - "'unsafe-inline'"
+                            - "https://auth.guibi.dev/"
+                            - "'wasm-unsafe-eval'"
+                        style-src:
+                            - "'self'"
+                            - "'unsafe-inline'"
+                            - "blob:"
+                        worker-src:
+                            - "'self'"
+                            - "blob:"
+
             ldap:
                 # Keep the built-in user directory when using external OIDC.
                 keepIdm: true
