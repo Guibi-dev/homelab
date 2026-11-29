@@ -43,6 +43,8 @@ spec:
                             - "wss://companion.opencloud.test/"
                             - "https://auth.guibi.dev/"
                             - "https://packages.typst.org"
+                            - "https://raw.githubusercontent.com/google/fonts/"
+                            - "https://raw.githubusercontent.com/typst/typst-assets/"
                         default-src:
                             - "'none'"
                         font-src:
