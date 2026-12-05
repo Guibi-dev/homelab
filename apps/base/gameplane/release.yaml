@@ -1,0 +1,130 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+    name: gameplane
+    namespace: gameplane
+spec:
+    releaseName: gameplane
+    chart:
+        spec:
+            chart: gameplane
+            sourceRef:
+                kind: HelmRepository
+                name: gameplane-repo
+                namespace: gameplane
+    interval: 50m
+    install:
+        remediation:
+            retries: 3
+    postRenderers:
+        - kustomize:
+              patches:
+                  - target:
+                        kind: NetworkPolicy
+                        name: allow-backup-restore-egress
+                        namespace: gameplane-games
+                    # Patch the chart-owned policy so Helm creates the games namespace first.
+                    patch: |
+                        - op: replace
+                          path: /spec/egress
+                          value:
+                              - to:
+                                    - namespaceSelector:
+                                          matchLabels:
+                                              kubernetes.io/metadata.name: gameplane
+                                      podSelector:
+                                          matchLabels:
+                                              app.kubernetes.io/name: seaweedfs
+                                              app.kubernetes.io/instance: backups-seaweed
+                                              app.kubernetes.io/component: s3
+                                ports:
+                                    - protocol: TCP
+                                      port: 8333
+    values:
+        gamesNamespace: gameplane-games
+
+        api:
+            replicas: 1
+            postgresHA:
+                enabled: false
+            db:
+                driver: postgres
+                existingSecret: gameplane-cluster-app
+                secretKey: uri
+            telemetry:
+                enabled: false
+            oidc:
+                enabled: true
+                displayName: Pocket ID
+                issuer: https://auth.guibi.dev
+                clientID: 4dbf59cc-2130-4d92-b6d7-c3ebc472d507
+                clientSecretRef:
+                    name: oidc-auth
+                    key: CLIENT_SECRET
+                redirectURL: https://mc.guibi.dev/auth/oidc/callback
+                groupsClaim: gameplane
+                defaultRole: deny
+                roleRules:
+                    - group: admin
+                      role: admin
+                    - group: viewer
+                      role: viewer
+        operator:
+            enabled: true
+            gameDataStorage:
+                storageClassName: openebs-zfspv
+
+        networkPolicies:
+            enabled: true
+            strict: true
+            kubeletCIDRs:
+                - 192.168.18.0/24
+            apiServerCIDRs:
+                - 192.168.18.0/24
+                # Include the Service IP for policy enforcement before DNAT.
+                - 10.43.0.1/32
+            backupEgress:
+                enabled: true
+
+        defaultModuleSource:
+            oci:
+                verify:
+                    enabled: true
+
+        podSecurity:
+            enforceRestricted: true
+
+        uploadModuleSource:
+            enabled: false
+
+        clusterOps:
+            enabled: false
+
+        capture:
+            enabled: false
+
+        sftp:
+            enabled: false
+
+        ingress:
+            enabled: true
+            annotations:
+                traefik.ingress.kubernetes.io/router.entrypoints: websecure
+                traefik.ingress.kubernetes.io/router.tls: "true"
+            className: traefik
+            host: mc.guibi.dev
+            tls: true
+
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+    name: tls-guibi.dev
+    namespace: gameplane
+spec:
+    secretName: gameplane-tls
+    issuerRef:
+        name: issuer-guibi.dev
+        kind: ClusterIssuer
+    dnsNames:
+        - mc.guibi.dev

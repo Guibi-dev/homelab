@@ -1,0 +1,87 @@
+apiVersion: seaweed.seaweedfs.com/v1
+kind: Bucket
+metadata:
+    name: cnpg-gameplane
+    namespace: gameplane
+spec:
+    clusterRef:
+        name: cnpg-seaweed
+        namespace: cnpg
+
+---
+apiVersion: seaweed.seaweedfs.com/v1
+kind: S3Identity
+metadata:
+    name: cnpg-backups
+    namespace: gameplane
+spec:
+    name: cnpg-backups-gameplane
+    seaweedRef:
+        name: cnpg-seaweed
+        namespace: cnpg
+
+---
+apiVersion: seaweed.seaweedfs.com/v1
+kind: S3Credentials
+metadata:
+    name: cnpg-backups-credentials
+    namespace: gameplane
+spec:
+    seaweedRef:
+        name: cnpg-seaweed
+        namespace: cnpg
+    identityRef:
+        name: cnpg-backups-gameplane
+    secretRef:
+        name: cnpg-backups-s3-credentials
+
+---
+apiVersion: seaweed.seaweedfs.com/v1
+kind: S3Policy
+metadata:
+    name: cnpg-backups-policy
+    namespace: gameplane
+spec:
+    name: cnpg-backups-policy-gameplane
+    seaweedRef:
+        name: cnpg-seaweed
+        namespace: cnpg
+    statements:
+        - effect: Allow
+          actions:
+              - s3:*
+          resources:
+              - cnpg-gameplane
+              - cnpg-gameplane/*
+
+---
+apiVersion: seaweed.seaweedfs.com/v1
+kind: S3PolicyBinding
+metadata:
+    name: cnpg-backups-policy-binding
+    namespace: gameplane
+spec:
+    seaweedRef:
+        name: cnpg-seaweed
+        namespace: cnpg
+    policyRef:
+        name: cnpg-backups-policy-gameplane
+    subjects:
+        - kind: S3Identity
+          name: cnpg-backups-gameplane
+
+---
+apiVersion: seaweed.seaweedfs.com/v1
+kind: ResourceReferenceGrant
+metadata:
+    name: gameplane-cnpg-backups-grant
+    namespace: cnpg
+spec:
+    from:
+        - { group: seaweed.seaweedfs.com, kind: Bucket, namespace: gameplane }
+        - { group: seaweed.seaweedfs.com, kind: S3Identity, namespace: gameplane }
+        - { group: seaweed.seaweedfs.com, kind: S3Credentials, namespace: gameplane }
+        - { group: seaweed.seaweedfs.com, kind: S3Policy, namespace: gameplane }
+        - { group: seaweed.seaweedfs.com, kind: S3PolicyBinding, namespace: gameplane }
+    to:
+        - { group: seaweed.seaweedfs.com, kind: Seaweed, name: cnpg-seaweed }
