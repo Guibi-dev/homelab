@@ -60,7 +60,10 @@ async function listTags(registry: string, repo: string): Promise<string[]> {
     if (!tokenRes.ok) throw new Error(`token request failed for ${registry}/${repo}`);
     const tokenBody: unknown = await tokenRes.json();
     const token =
-        tokenBody && typeof tokenBody === "object" && "token" in tokenBody && typeof tokenBody.token === "string"
+        tokenBody &&
+        typeof tokenBody === "object" &&
+        "token" in tokenBody &&
+        typeof tokenBody.token === "string"
             ? tokenBody.token
             : null;
 
