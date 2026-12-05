@@ -1,0 +1,17 @@
+apiVersion: source.toolkit.fluxcd.io/v1beta2
+kind: OCIRepository
+metadata:
+    name: gameplane
+    namespace: gameplane-system
+spec:
+    interval: 1h
+    url: oci://ghcr.io/gameplanepanel/charts/gameplane
+    ref:
+        digest: sha256:41e31064a4293758fcced36c3d9e6299ef6d3ecd94212eb30e2aecccb3361c3b
+    layerSelector:
+        mediaType: application/vnd.cncf.helm.chart.content.v1.tar+gzip
+        operation: copy
+    verify:
+        provider: cosign
+        secretRef:
+            name: gameplane-cosign

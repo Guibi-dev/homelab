@@ -1,0 +1,101 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+    name: gameplane
+    namespace: gameplane-system
+spec:
+    releaseName: gameplane
+    chartRef:
+        kind: OCIRepository
+        name: gameplane
+    interval: 50m
+    timeout: 10m
+    install:
+        remediation:
+            retries: 3
+    valuesFrom:
+        - kind: Secret
+          name: gameplane-oidc
+          valuesKey: values.yaml
+    values:
+        gamesNamespace: gameplane-games
+
+        # Traefik is configured in ingress.yaml.
+        ingress:
+            enabled: false
+
+        podSecurity:
+            enforceRestricted: true
+
+        api:
+            # Do not accept forwarded client IPs from the general cluster network.
+            trustedProxies: ""
+            storage:
+                existingClaim: gameplane-panel-data
+            telemetry:
+                enabled: false
+            oidc:
+                enabled: true
+                issuer: https://auth.guibi.dev
+                redirectURL: https://gameplane.guibi.dev/auth/oidc/helm/callback
+                displayName: Pocket ID
+                clientSecretRef:
+                    name: gameplane-oidc
+                    key: clientSecret
+                groupsClaim: gameplane_role
+                defaultRole: deny
+                roleRules:
+                    - group: admin
+                      role: admin
+                    - group: operator
+                      role: operator
+                    - group: viewer
+                      role: viewer
+
+        operator:
+            enabled: true
+            gameDataStorage:
+                storageClassName: openebs-zfspv
+
+        networkPolicies:
+            enabled: true
+            strict: true
+            # The cluster-specific CIDRs come from the gameplane-oidc Secret.
+            backupEgress:
+                enabled: false
+
+        defaultModuleSource:
+            oci:
+                verify:
+                    enabled: true
+
+        uploadModuleSource:
+            enabled: false
+
+        clusterOps:
+            enabled: false
+
+        capture:
+            enabled: false
+
+        sftp:
+            enabled: false
+
+        # Signed image digests from the Gameplane v0.6.0 release.
+        image:
+            digests:
+                agent: sha256:7d96762f1d0fb9ae063349927972577176461cc2e8c1f6b5af229f2cbb6a1b06
+                api: sha256:122e6e9a609ac6026935b5140b1e67dde82c76909704078598a113311b5f2c47
+                audit-syslog-bridge: sha256:b2c475aeb78b58b2dbb07f7cd4f42c409284d2e65db1988f0d18e0f250e36e3c
+                capture-sidecar: sha256:58ff6eaef924de3ceed8fe441a54a8db6451ed39148efa9c3baf5e77f45c8bb5
+                dns-hub: sha256:549564526495300f35027baf9a0d054cbb878f3f4aa8ad8b00dc96bdb205b8bd
+                dns-manager: sha256:8df3b33ffad7103b3984ce370cf4a3a456b0630e2762ce4460c460be00cfd8b6
+                mcp-server: sha256:d9ae052bf38216511e1998d4f48e09b4c66ae034b06ab83448ce5bd2fb8aa201
+                operator: sha256:a6054dc73fc8059411f3c221a968df32179ee291ca80960a4f2f9be406ac66a3
+                sentinel: sha256:176be76ef2b6d776f6e4616bcba0184d5e46b9bd9d096056ca39c56aa0da7f2b
+                sftp: sha256:c5c5366a3f23d0ab728717c088f9c6a96ccc85110d1f6fe1c10e03a76ea1c12b
+                telemetry-receiver: sha256:331a860ee648e11cb2a7de5937071d0a977019f12aec3c096e83881ec3f01e26
+                tunnel-frp: sha256:7cddae0cd96ce88804e2ca3e2b991cac19f15301a265f650162e4bf65b4ca086
+                tunnel-playit: sha256:847990dd81d64f7c3566020435828eedb2758e748614fc831864980ade29e4f6
+                tunnel-tailscale: sha256:2ff3b8c60ea20983543260e755e5b9095c631081b17b5c54e7e5749fbfbb591b
+                web: sha256:d9b73faebe5086a376e707e04d8c043bb3b522b800a9696975bcc863f302d2e4
