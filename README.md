@@ -18,13 +18,11 @@ The Git repository contains the following top directories:
 ├── apps
 │   ├── base
 │   ├── production
-│   └── staging
 ├── infrastructure
 │   ├── configs
 │   └── controllers
 └── clusters
     ├── production
-    └── staging
 ```
 
 ### Applications
@@ -33,7 +31,6 @@ The apps configuration is structured into:
 
 - **apps/base/** dir contains namespaces and Helm release definitions
 - **apps/production/** dir contains the production Helm release values
-- **apps/staging/** dir contains the staging values
 
 ```
 ./apps/
@@ -46,12 +43,9 @@ The apps configuration is structured into:
 ├── production
 │   ├── kustomization.yaml
 │   └── podinfo-patch.yaml
-└── staging
-    ├── kustomization.yaml
-    └── podinfo-patch.yaml
 ```
 
-This allows production and staging environments to apply custom patches.
+This allows production environments to apply custom patches.
 
 ## Setup
 
