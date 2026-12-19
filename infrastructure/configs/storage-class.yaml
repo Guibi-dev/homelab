@@ -9,3 +9,4 @@ parameters:
     fstype: "zfs"
     poolname: "SSD/openebs"
 provisioner: zfs.csi.openebs.io
+allowVolumeExpansion: true

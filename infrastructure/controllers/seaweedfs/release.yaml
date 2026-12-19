@@ -15,5 +15,13 @@ spec:
             interval: 12h
 
     values:
+        watchNamespaces:
+            - cnpg
+            - gameplane
+            - pocket-id
+            - seaweed
+            - servarr
+            - tranquil-pds
+            - vaultwarden
         webhook:
             enabled: true

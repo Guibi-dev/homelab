@@ -1,0 +1,107 @@
+apiVersion: seaweed.seaweedfs.com/v1
+kind: Bucket
+metadata:
+    name: cnpg-tranquil-pds
+    namespace: tranquil-pds
+spec:
+    clusterRef:
+        name: cnpg-seaweed
+        namespace: cnpg
+
+---
+apiVersion: seaweed.seaweedfs.com/v1
+kind: S3Identity
+metadata:
+    name: cnpg-backups
+    namespace: tranquil-pds
+spec:
+    name: cnpg-backups-tranquil-pds
+    seaweedRef:
+        name: cnpg-seaweed
+        namespace: cnpg
+
+---
+apiVersion: seaweed.seaweedfs.com/v1
+kind: S3Credentials
+metadata:
+    name: cnpg-backups-credentials
+    namespace: tranquil-pds
+spec:
+    seaweedRef:
+        name: cnpg-seaweed
+        namespace: cnpg
+    identityRef:
+        name: cnpg-backups-tranquil-pds
+    secretRef:
+        name: cnpg-backups-s3-credentials
+
+---
+apiVersion: seaweed.seaweedfs.com/v1
+kind: S3Policy
+metadata:
+    name: cnpg-backups-policy
+    namespace: tranquil-pds
+spec:
+    name: cnpg-backups-policy-tranquil-pds
+    seaweedRef:
+        name: cnpg-seaweed
+        namespace: cnpg
+    statements:
+        - effect: Allow
+          actions:
+              - s3:*
+          resources:
+              - cnpg-tranquil-pds
+              - cnpg-tranquil-pds/*
+
+---
+apiVersion: seaweed.seaweedfs.com/v1
+kind: S3PolicyBinding
+metadata:
+    name: cnpg-backups-policy-binding
+    namespace: tranquil-pds
+spec:
+    seaweedRef:
+        name: cnpg-seaweed
+        namespace: cnpg
+    policyRef:
+        name: cnpg-backups-policy-tranquil-pds
+    subjects:
+        - kind: S3Identity
+          name: cnpg-backups-tranquil-pds
+
+---
+apiVersion: seaweed.seaweedfs.com/v1
+kind: ResourceReferenceGrant
+metadata:
+    name: tranquil-pds-grant
+    namespace: cnpg
+spec:
+    from:
+        - {
+              group: seaweed.seaweedfs.com,
+              kind: Bucket,
+              namespace: tranquil-pds,
+          }
+        - {
+              group: seaweed.seaweedfs.com,
+              kind: S3Identity,
+              namespace: tranquil-pds,
+          }
+        - {
+              group: seaweed.seaweedfs.com,
+              kind: S3Credentials,
+              namespace: tranquil-pds,
+          }
+        - {
+              group: seaweed.seaweedfs.com,
+              kind: S3Policy,
+              namespace: tranquil-pds,
+          }
+        - {
+              group: seaweed.seaweedfs.com,
+              kind: S3PolicyBinding,
+              namespace: tranquil-pds,
+          }
+    to:
+        - { group: seaweed.seaweedfs.com, kind: Seaweed, name: cnpg-seaweed }

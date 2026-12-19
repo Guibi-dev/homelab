@@ -1,0 +1,107 @@
+apiVersion: seaweed.seaweedfs.com/v1
+kind: Bucket
+metadata:
+    name: tranquil-pds
+    namespace: tranquil-pds
+spec:
+    clusterRef:
+        name: seaweed
+        namespace: seaweed
+
+---
+apiVersion: seaweed.seaweedfs.com/v1
+kind: S3Identity
+metadata:
+    name: tranquil-pds
+    namespace: tranquil-pds
+spec:
+    name: tranquil-pds
+    seaweedRef:
+        name: seaweed
+        namespace: seaweed
+
+---
+apiVersion: seaweed.seaweedfs.com/v1
+kind: S3Credentials
+metadata:
+    name: tranquil-pds-credentials
+    namespace: tranquil-pds
+spec:
+    seaweedRef:
+        name: seaweed
+        namespace: seaweed
+    identityRef:
+        name: tranquil-pds
+    secretRef:
+        name: tranquil-pds-s3-credentials
+
+---
+apiVersion: seaweed.seaweedfs.com/v1
+kind: S3Policy
+metadata:
+    name: tranquil-pds-policy
+    namespace: tranquil-pds
+spec:
+    name: policy-tranquil-pds
+    seaweedRef:
+        name: seaweed
+        namespace: seaweed
+    statements:
+        - effect: Allow
+          actions:
+              - s3:*
+          resources:
+              - tranquil-pds
+              - tranquil-pds/*
+
+---
+apiVersion: seaweed.seaweedfs.com/v1
+kind: S3PolicyBinding
+metadata:
+    name: tranquil-pds-policy-binding
+    namespace: tranquil-pds
+spec:
+    seaweedRef:
+        name: seaweed
+        namespace: seaweed
+    policyRef:
+        name: policy-tranquil-pds
+    subjects:
+        - kind: S3Identity
+          name: tranquil-pds
+
+---
+apiVersion: seaweed.seaweedfs.com/v1
+kind: ResourceReferenceGrant
+metadata:
+    name: tranquil-pds-grant
+    namespace: seaweed
+spec:
+    from:
+        - {
+              group: seaweed.seaweedfs.com,
+              kind: Bucket,
+              namespace: tranquil-pds,
+          }
+        - {
+              group: seaweed.seaweedfs.com,
+              kind: S3Identity,
+              namespace: tranquil-pds,
+          }
+        - {
+              group: seaweed.seaweedfs.com,
+              kind: S3Credentials,
+              namespace: tranquil-pds,
+          }
+        - {
+              group: seaweed.seaweedfs.com,
+              kind: S3Policy,
+              namespace: tranquil-pds,
+          }
+        - {
+              group: seaweed.seaweedfs.com,
+              kind: S3PolicyBinding,
+              namespace: tranquil-pds,
+          }
+    to:
+        - { group: seaweed.seaweedfs.com, kind: Seaweed, name: seaweed }

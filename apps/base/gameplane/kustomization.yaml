@@ -8,4 +8,4 @@ resources:
     - release.yaml
     - repository.yaml
     - seaweedfs-backups.yaml
-    - seaweedfs.yaml
+    - seaweedfs-postgres.yaml

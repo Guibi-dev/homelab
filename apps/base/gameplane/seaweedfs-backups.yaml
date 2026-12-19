@@ -1,87 +1,99 @@
 apiVersion: seaweed.seaweedfs.com/v1
 kind: Bucket
 metadata:
-    name: backups-gameplane
+    name: gameplane-backups
     namespace: gameplane
 spec:
     clusterRef:
-        name: backups-seaweed
-        namespace: gameplane
+        name: seaweed
+        namespace: seaweed
 
 ---
 apiVersion: seaweed.seaweedfs.com/v1
 kind: S3Identity
 metadata:
-    name: backups-backups
+    name: gameplane-backups
     namespace: gameplane
 spec:
-    name: backups-backups-gameplane
+    name: gameplane-backups
     seaweedRef:
-        name: backups-seaweed
-        namespace: gameplane
+        name: seaweed
+        namespace: seaweed
 
 ---
 apiVersion: seaweed.seaweedfs.com/v1
 kind: S3Credentials
 metadata:
-    name: backups-backups-credentials
+    name: gameplane-backups-credentials
     namespace: gameplane
 spec:
     seaweedRef:
-        name: backups-seaweed
-        namespace: gameplane
+        name: seaweed
+        namespace: seaweed
     identityRef:
-        name: backups-backups-gameplane
+        name: gameplane-backups
     secretRef:
-        name: backups-backups-s3-credentials
+        name: gameplane-backups-s3-credentials
 
 ---
 apiVersion: seaweed.seaweedfs.com/v1
 kind: S3Policy
 metadata:
-    name: backups-backups-policy
+    name: gameplane-backups-policy
     namespace: gameplane
 spec:
-    name: backups-backups-policy-gameplane
+    name: policy-gameplane-backups
     seaweedRef:
-        name: backups-seaweed
-        namespace: gameplane
+        name: seaweed
+        namespace: seaweed
     statements:
         - effect: Allow
           actions:
               - s3:*
           resources:
-              - backups-gameplane
-              - backups-gameplane/*
+              - gameplane-backups
+              - gameplane-backups/*
 
 ---
 apiVersion: seaweed.seaweedfs.com/v1
 kind: S3PolicyBinding
 metadata:
-    name: backups-backups-policy-binding
+    name: gameplane-backups-policy-binding
     namespace: gameplane
 spec:
     seaweedRef:
-        name: backups-seaweed
-        namespace: gameplane
+        name: seaweed
+        namespace: seaweed
     policyRef:
-        name: backups-backups-policy-gameplane
+        name: policy-gameplane-backups
     subjects:
         - kind: S3Identity
-          name: backups-backups-gameplane
+          name: gameplane-backups
 
 ---
 apiVersion: seaweed.seaweedfs.com/v1
 kind: ResourceReferenceGrant
 metadata:
-    name: gameplane-backups-seaweed-grant
-    namespace: gameplane
+    name: gameplane-backups-grant
+    namespace: seaweed
 spec:
     from:
         - { group: seaweed.seaweedfs.com, kind: Bucket, namespace: gameplane }
-        - { group: seaweed.seaweedfs.com, kind: S3Identity, namespace: gameplane }
-        - { group: seaweed.seaweedfs.com, kind: S3Credentials, namespace: gameplane }
+        - {
+              group: seaweed.seaweedfs.com,
+              kind: S3Identity,
+              namespace: gameplane,
+          }
+        - {
+              group: seaweed.seaweedfs.com,
+              kind: S3Credentials,
+              namespace: gameplane,
+          }
         - { group: seaweed.seaweedfs.com, kind: S3Policy, namespace: gameplane }
-        - { group: seaweed.seaweedfs.com, kind: S3PolicyBinding, namespace: gameplane }
+        - {
+              group: seaweed.seaweedfs.com,
+              kind: S3PolicyBinding,
+              namespace: gameplane,
+          }
     to:
-        - { group: seaweed.seaweedfs.com, kind: Seaweed, name: backups-seaweed }
+        - { group: seaweed.seaweedfs.com, kind: Seaweed, name: seaweed }

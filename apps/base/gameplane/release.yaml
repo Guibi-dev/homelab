@@ -31,12 +31,7 @@ spec:
                               - to:
                                     - namespaceSelector:
                                           matchLabels:
-                                              kubernetes.io/metadata.name: gameplane
-                                      podSelector:
-                                          matchLabels:
-                                              app.kubernetes.io/name: seaweedfs
-                                              app.kubernetes.io/instance: backups-seaweed
-                                              app.kubernetes.io/component: s3
+                                              kubernetes.io/metadata.name: seaweed
                                 ports:
                                     - protocol: TCP
                                       port: 8333

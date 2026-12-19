@@ -74,14 +74,26 @@ spec:
 apiVersion: seaweed.seaweedfs.com/v1
 kind: ResourceReferenceGrant
 metadata:
-    name: gameplane-cnpg-backups-grant
+    name: gameplane-grant
     namespace: cnpg
 spec:
     from:
         - { group: seaweed.seaweedfs.com, kind: Bucket, namespace: gameplane }
-        - { group: seaweed.seaweedfs.com, kind: S3Identity, namespace: gameplane }
-        - { group: seaweed.seaweedfs.com, kind: S3Credentials, namespace: gameplane }
+        - {
+              group: seaweed.seaweedfs.com,
+              kind: S3Identity,
+              namespace: gameplane,
+          }
+        - {
+              group: seaweed.seaweedfs.com,
+              kind: S3Credentials,
+              namespace: gameplane,
+          }
         - { group: seaweed.seaweedfs.com, kind: S3Policy, namespace: gameplane }
-        - { group: seaweed.seaweedfs.com, kind: S3PolicyBinding, namespace: gameplane }
+        - {
+              group: seaweed.seaweedfs.com,
+              kind: S3PolicyBinding,
+              namespace: gameplane,
+          }
     to:
         - { group: seaweed.seaweedfs.com, kind: Seaweed, name: cnpg-seaweed }

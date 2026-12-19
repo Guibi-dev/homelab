@@ -11,4 +11,6 @@ resources:
     - ../base/opencloud
     - ../base/pocket-id
     - ../base/servarr
+    - ../base/seaweed
+    - ../base/tranquil-pds
     - ../base/vaultwarden

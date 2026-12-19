@@ -1,0 +1,33 @@
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+    name: tranquil-pds-ingress
+    namespace: tranquil-pds
+spec:
+    entryPoints:
+        - websecure
+    routes:
+        - match: Host(`pds.guibi.dev`)
+          kind: Rule
+          services:
+              - name: tranquil-pds
+                namespace: tranquil-pds
+                port: 8080
+                scheme: http
+    tls:
+        secretName: tls-guibi.dev
+
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+    name: tls-certificate
+    namespace: tranquil-pds
+spec:
+    secretName: tls-guibi.dev
+    issuerRef:
+        name: issuer-guibi.dev
+        kind: ClusterIssuer
+    dnsNames:
+        - pds.guibi.dev
+        - "*.pds.guibi.dev"

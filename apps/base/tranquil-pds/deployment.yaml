@@ -1,0 +1,144 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+    name: tranquil-pds
+    namespace: tranquil-pds
+spec:
+    selector:
+        matchLabels:
+            app: tranquil-pds
+    template:
+        metadata:
+            labels:
+                app: tranquil-pds
+        spec:
+            containers:
+                - name: tranquil-pds
+                  image: atcr.io/tranquil.farm/tranquil-pds:v0.10.0
+                  imagePullPolicy: IfNotPresent
+                  securityContext:
+                      runAsUser: 10001
+                      runAsGroup: 10001
+                      runAsNonRoot: true
+                      readOnlyRootFilesystem: true
+                      allowPrivilegeEscalation: false
+                      capabilities:
+                          drop: ["ALL"]
+                  livenessProbe:
+                      tcpSocket:
+                          port: 8080
+                      initialDelaySeconds: 0
+                      failureThreshold: 3
+                      timeoutSeconds: 1
+                      periodSeconds: 10
+                  readinessProbe:
+                      tcpSocket:
+                          port: 8080
+                      initialDelaySeconds: 0
+                      failureThreshold: 3
+                      timeoutSeconds: 1
+                      periodSeconds: 10
+                  startupProbe:
+                      tcpSocket:
+                          port: 8080
+                      initialDelaySeconds: 0
+                      failureThreshold: 30
+                      timeoutSeconds: 1
+                      periodSeconds: 5
+                  resources:
+                      limits:
+                          cpu: "0.25"
+                          memory: "256Mi"
+                      requests:
+                          cpu: "0.1"
+                          memory: "128Mi"
+                  ports:
+                      - name: webui
+                        containerPort: 8080
+                        protocol: TCP
+                  env:
+                      - name: SERVER_HOST
+                        value: 0.0.0.0
+                      - name: PDS_HOSTNAME
+                        value: pds.guibi.dev
+                      - name: SERVER_PORT
+                        value: "8080"
+                      - name: DATABASE_URL
+                        valueFrom:
+                            secretKeyRef:
+                                name: tranquil-pds-cluster-app
+                                key: uri
+                      - name: BLOB_STORAGE_BACKEND
+                        value: s3
+                      - name: S3_ENDPOINT
+                        value: http://seaweed-s3.seaweed.svc.cluster.local:8333
+                      - name: S3_BUCKET
+                        value: tranquil-pds
+                      - name: AWS_ACCESS_KEY_ID
+                        valueFrom:
+                            secretKeyRef:
+                                name: tranquil-pds-s3-credentials
+                                key: accessKey
+                      - name: AWS_SECRET_ACCESS_KEY
+                        valueFrom:
+                            secretKeyRef:
+                                name: tranquil-pds-s3-credentials
+                                key: secretKey
+                      - name: JWT_SECRET
+                        valueFrom:
+                            secretKeyRef:
+                                name: tranquil-pds-secrets
+                                key: JWT_SECRET
+                      - name: DPOP_SECRET
+                        valueFrom:
+                            secretKeyRef:
+                                name: tranquil-pds-secrets
+                                key: DPOP_SECRET
+                      - name: MASTER_KEY
+                        valueFrom:
+                            secretKeyRef:
+                                name: tranquil-pds-secrets
+                                key: MASTER_KEY
+                      - name: SSO_OIDC_ENABLED
+                        value: "true"
+                      - name: SSO_OIDC_DISPLAY_NAME
+                        value: Pocket ID
+                      - name: SSO_OIDC_ISSUER
+                        value: https://auth.guibi.dev
+                      - name: SSO_OIDC_CLIENT_ID
+                        value: 8fe0935d-bfb5-4f9f-a044-370be4109020
+                      - name: SSO_OIDC_CLIENT_SECRET
+                        valueFrom:
+                            secretKeyRef:
+                                name: oidc-auth
+                                key: CLIENT_SECRET
+                      - name: MAIL_SMARTHOST_HOST
+                        value: smtp.atmos.email
+                      - name: MAIL_SMARTHOST_PORT
+                        value: 587
+                      - name: MAIL_SMARTHOST_TLS
+                        value: starttls
+                      - name: MAIL_FROM_ADDRESS
+                        valueFrom:
+                            secretKeyRef:
+                                name: tranquil-pds-mail
+                                key: from-address
+                      - name: MAIL_SMARTHOST_USERNAME
+                        valueFrom:
+                            secretKeyRef:
+                                name: tranquil-pds-mail
+                                key: username
+                      - name: MAIL_SMARTHOST_PASSWORD
+                        valueFrom:
+                            secretKeyRef:
+                                name: tranquil-pds-mail
+                                key: password
+
+            imagePullSecrets:
+                - name: atcr-io
+
+            securityContext:
+                seccompProfile:
+                    type: RuntimeDefault
+                fsGroup: 10001
+                fsGroupChangePolicy: "OnRootMismatch"
