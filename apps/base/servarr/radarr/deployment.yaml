@@ -19,7 +19,7 @@ spec:
 
             containers:
                 - name: radarr
-                  image: ghcr.io/11notes/radarr:7.0
+                  image: ghcr.io/11notes/radarr:7.1
                   imagePullPolicy: Always
                   securityContext:
                       runAsUser: 1000
