@@ -113,25 +113,34 @@ spec:
                                 name: oidc-auth
                                 key: CLIENT_SECRET
                       - name: MAIL_SMARTHOST_HOST
-                        value: smtp.atmos.email
+                        valueFrom:
+                            secretKeyRef:
+                                name: tranquil-pds-smtp
+                                key: host
                       - name: MAIL_SMARTHOST_PORT
-                        value: 587
+                        valueFrom:
+                            secretKeyRef:
+                                name: tranquil-pds-smtp
+                                key: port
                       - name: MAIL_SMARTHOST_TLS
-                        value: starttls
+                        valueFrom:
+                            secretKeyRef:
+                                name: tranquil-pds-smtp
+                                key: tls
                       - name: MAIL_FROM_ADDRESS
                         valueFrom:
                             secretKeyRef:
-                                name: tranquil-pds-mail
+                                name: tranquil-pds-smtp
                                 key: from-address
                       - name: MAIL_SMARTHOST_USERNAME
                         valueFrom:
                             secretKeyRef:
-                                name: tranquil-pds-mail
+                                name: tranquil-pds-smtp
                                 key: username
                       - name: MAIL_SMARTHOST_PASSWORD
                         valueFrom:
                             secretKeyRef:
-                                name: tranquil-pds-mail
+                                name: tranquil-pds-smtp
                                 key: password
 
             imagePullSecrets:
