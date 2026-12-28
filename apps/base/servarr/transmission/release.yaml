@@ -19,6 +19,11 @@ spec:
 
     values:
         deployment:
+            container:
+                livenessProbe:
+                    timeoutSeconds: 5
+                readinessProbe:
+                    timeoutSeconds: 5
             volumes:
                 downloads:
                     persistentVolumeClaim:

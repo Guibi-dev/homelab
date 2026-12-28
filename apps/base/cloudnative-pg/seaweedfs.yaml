@@ -10,15 +10,28 @@ spec:
     master:
         replicas: 3
         volumeSizeLimitMB: 1024
+        persistence:
+            enabled: true
+            storageClassName: openebs-zfspv
+            resources:
+                requests:
+                    storage: 1Gi
 
     volume:
         replicas: 3
         storageClassName: openebs-zfspv
         requests:
-            storage: 20Gi
+            storage: 60Gi
 
     filer:
         replicas: 3
+        persistence:
+            enabled: true
+            storageClassName: openebs-zfspv
+            mountPath: /data
+            resources:
+                requests:
+                    storage: 1Gi
 
     s3:
         replicas: 3
@@ -33,19 +46,55 @@ metadata:
 spec:
     from:
         - { group: seaweed.seaweedfs.com, kind: Bucket, namespace: pocket-id }
-        - { group: seaweed.seaweedfs.com, kind: S3Identity, namespace: pocket-id }
-        - { group: seaweed.seaweedfs.com, kind: S3Credentials, namespace: pocket-id }
+        - {
+              group: seaweed.seaweedfs.com,
+              kind: S3Identity,
+              namespace: pocket-id,
+          }
+        - {
+              group: seaweed.seaweedfs.com,
+              kind: S3Credentials,
+              namespace: pocket-id,
+          }
         - { group: seaweed.seaweedfs.com, kind: S3Policy, namespace: pocket-id }
-        - { group: seaweed.seaweedfs.com, kind: S3PolicyBinding, namespace: pocket-id }
+        - {
+              group: seaweed.seaweedfs.com,
+              kind: S3PolicyBinding,
+              namespace: pocket-id,
+          }
         - { group: seaweed.seaweedfs.com, kind: Bucket, namespace: vaultwarden }
-        - { group: seaweed.seaweedfs.com, kind: S3Identity, namespace: vaultwarden }
-        - { group: seaweed.seaweedfs.com, kind: S3Credentials, namespace: vaultwarden }
-        - { group: seaweed.seaweedfs.com, kind: S3Policy, namespace: vaultwarden }
-        - { group: seaweed.seaweedfs.com, kind: S3PolicyBinding, namespace: vaultwarden }
+        - {
+              group: seaweed.seaweedfs.com,
+              kind: S3Identity,
+              namespace: vaultwarden,
+          }
+        - {
+              group: seaweed.seaweedfs.com,
+              kind: S3Credentials,
+              namespace: vaultwarden,
+          }
+        - {
+              group: seaweed.seaweedfs.com,
+              kind: S3Policy,
+              namespace: vaultwarden,
+          }
+        - {
+              group: seaweed.seaweedfs.com,
+              kind: S3PolicyBinding,
+              namespace: vaultwarden,
+          }
         - { group: seaweed.seaweedfs.com, kind: Bucket, namespace: servarr }
         - { group: seaweed.seaweedfs.com, kind: S3Identity, namespace: servarr }
-        - { group: seaweed.seaweedfs.com, kind: S3Credentials, namespace: servarr }
+        - {
+              group: seaweed.seaweedfs.com,
+              kind: S3Credentials,
+              namespace: servarr,
+          }
         - { group: seaweed.seaweedfs.com, kind: S3Policy, namespace: servarr }
-        - { group: seaweed.seaweedfs.com, kind: S3PolicyBinding, namespace: servarr }
+        - {
+              group: seaweed.seaweedfs.com,
+              kind: S3PolicyBinding,
+              namespace: servarr,
+          }
     to:
         - { group: seaweed.seaweedfs.com, kind: Seaweed }
