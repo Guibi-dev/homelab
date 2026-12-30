@@ -4,6 +4,7 @@ resources:
     - cert-manager
     - node-feature-discovery
     - open-ebs
+    - pocket-id-operator
     - reflector
     - seaweedfs
     # - spire

@@ -35,6 +35,15 @@ spec:
                                 ports:
                                     - protocol: TCP
                                       port: 8333
+    valuesFrom:
+        - kind: Secret
+          name: gameplane-oidc-credentials
+          valuesKey: issuer_url
+          targetPath: api.oidc.issuer
+        - kind: Secret
+          name: gameplane-oidc-credentials
+          valuesKey: client_id
+          targetPath: api.oidc.clientID
     values:
         gamesNamespace: gameplane-games
 
@@ -51,12 +60,9 @@ spec:
             oidc:
                 enabled: true
                 displayName: Pocket ID
-                issuer: https://auth.guibi.dev
-                clientID: 4dbf59cc-2130-4d92-b6d7-c3ebc472d507
                 clientSecretRef:
-                    name: oidc-auth
-                    key: CLIENT_SECRET
-                redirectURL: https://mc.guibi.dev/auth/oidc/callback
+                    name: gameplane-oidc-credentials
+                    key: client_secret
                 groupsClaim: gameplane
                 defaultRole: deny
                 roleRules:

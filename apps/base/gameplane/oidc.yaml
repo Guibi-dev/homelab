@@ -1,0 +1,28 @@
+apiVersion: pocketid.internal/v1alpha1
+kind: PocketIDOIDCClient
+metadata:
+    name: gameplane
+    namespace: gameplane
+spec:
+    name: Gameplane
+    logo:
+        nameOverride: minecraft-creeper
+    launchUrl: https://mc.guibi.dev
+    callbackUrls:
+        - https://mc.guibi.dev/auth/oidc/callback
+    allowedUserGroups:
+        - groupName: admin
+
+---
+apiVersion: pocketid.internal/v1alpha1
+kind: PocketIDUserGroup
+metadata:
+    name: gameplane
+    namespace: gameplane
+spec:
+    friendlyName: Gameplane
+    allowedOIDCClients:
+        - name: gameplane
+    customClaims:
+        - key: gameplane
+          value: viewer
