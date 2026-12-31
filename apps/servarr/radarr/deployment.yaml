@@ -11,6 +11,7 @@ spec:
         metadata:
             labels:
                 app: radarr
+                auth: oidc
         spec:
             securityContext:
                 fsGroup: 1000
@@ -68,8 +69,29 @@ spec:
                         value: d11c7839ad5a183da80e9de80665561f
                       - name: RADARR__SERVER__URLBASE
                         value: /radarr
+                      - name: RADARR__SERVER__TRUSTEDNETWORKS
+                        value: 10.42.0.0/24
                       - name: RADARR__AUTH__METHOD
-                        value: External
+                        value: Oidc
+                      - name: RADARR__AUTH__REQUIRED
+                        value: Enabled
+                      - name: RADARR__AUTH__OIDCUSERIDENTIFIER
+                        value: laurent@guibi.dev
+                      - name: RADARR__AUTH__OIDCAUTHORITY
+                        valueFrom:
+                            secretKeyRef:
+                                name: radarr-oidc-credentials
+                                key: issuer_url
+                      - name: RADARR__AUTH__OIDCCLIENTID
+                        valueFrom:
+                            secretKeyRef:
+                                name: radarr-oidc-credentials
+                                key: client_id
+                      - name: RADARR__AUTH__OIDCCLIENTSECRET
+                        valueFrom:
+                            secretKeyRef:
+                                name: radarr-oidc-credentials
+                                key: client_secret
                       - name: RADARR__POSTGRES__HOST
                         valueFrom:
                             secretKeyRef:

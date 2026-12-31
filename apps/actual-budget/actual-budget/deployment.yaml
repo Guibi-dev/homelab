@@ -56,6 +56,24 @@ spec:
                       - name: webui
                         containerPort: 5006
                         protocol: TCP
+                  env:
+                      - name: ACTUAL_OPENID_SERVER_HOSTNAME
+                        value: https://budget.guibi.dev
+                      - name: ACTUAL_OPENID_DISCOVERY_URL
+                        valueFrom:
+                            secretKeyRef:
+                                name: actual-budget-oidc-credentials
+                                key: discovery_url
+                      - name: ACTUAL_OPENID_CLIENT_ID
+                        valueFrom:
+                            secretKeyRef:
+                                name: actual-budget-oidc-credentials
+                                key: client_id
+                      - name: ACTUAL_OPENID_CLIENT_SECRET
+                        valueFrom:
+                            secretKeyRef:
+                                name: actual-budget-oidc-credentials
+                                key: client_secret
                   volumeMounts:
                       - name: data
                         mountPath: "/data"

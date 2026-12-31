@@ -16,6 +16,15 @@ spec:
     install:
         remediation:
             retries: 3
+    valuesFrom:
+        - kind: Secret
+          name: opencloud-oidc-credentials
+          valuesKey: issuer_url
+          targetPath: oidc.issuerUrl
+        - kind: Secret
+          name: opencloud-oidc-credentials
+          valuesKey: client_id
+          targetPath: oidc.clientId
     values:
         global:
             domain:
@@ -114,8 +123,6 @@ spec:
                 enabled: false
 
         oidc:
-            issuerUrl: https://auth.guibi.dev
-            clientId: e4aeebbc-e388-47c9-8e62-2bb94cd7b685
             accountUrl: https://auth.guibi.dev/settings/account
 
         ingress:

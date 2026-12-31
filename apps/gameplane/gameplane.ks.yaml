@@ -4,7 +4,6 @@ metadata:
     name: gameplane
     namespace: gameplane
 spec:
-    # Keep the SeaweedFS grants in cnpg and seaweed.
     interval: 10m
     timeout: 5m
     dependsOn:
@@ -12,7 +11,7 @@ spec:
           namespace: cnpg
         - name: seaweed
           namespace: seaweed
-        - name: pocket-id
+        - name: operator
           namespace: pocket-id
     sourceRef:
         kind: GitRepository

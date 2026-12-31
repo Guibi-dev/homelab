@@ -104,14 +104,20 @@ spec:
                       - name: SSO_OIDC_DISPLAY_NAME
                         value: Pocket ID
                       - name: SSO_OIDC_ISSUER
-                        value: https://auth.guibi.dev
+                        valueFrom:
+                            secretKeyRef:
+                                name: tranquil-pds-oidc-credentials
+                                key: issuer_url
                       - name: SSO_OIDC_CLIENT_ID
-                        value: 8fe0935d-bfb5-4f9f-a044-370be4109020
+                        valueFrom:
+                            secretKeyRef:
+                                name: tranquil-pds-oidc-credentials
+                                key: client_id
                       - name: SSO_OIDC_CLIENT_SECRET
                         valueFrom:
                             secretKeyRef:
-                                name: oidc-auth
-                                key: CLIENT_SECRET
+                                name: tranquil-pds-oidc-credentials
+                                key: client_secret
                       - name: MAIL_SMARTHOST_HOST
                         valueFrom:
                             secretKeyRef:

@@ -1,0 +1,12 @@
+apiVersion: pocketid.internal/v1alpha1
+kind: PocketIDOIDCClient
+metadata:
+    name: actual-budget
+    namespace: actual-budget
+spec:
+    name: Actual Budget
+    launchUrl: https://budget.guibi.dev
+    callbackUrls:
+        - https://budget.guibi.dev/openid/callback
+    allowedUserGroups:
+        - groupName: admin

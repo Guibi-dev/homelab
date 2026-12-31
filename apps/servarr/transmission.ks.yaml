@@ -9,6 +9,7 @@ spec:
     timeout: 5m
     dependsOn:
         - name: shared
+          namespace: servarr
     sourceRef:
         kind: GitRepository
         name: flux-system

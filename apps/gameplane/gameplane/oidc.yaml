@@ -12,6 +12,7 @@ spec:
         - https://mc.guibi.dev/auth/oidc/callback
     allowedUserGroups:
         - groupName: admin
+        - groupName: gameplane
 
 ---
 apiVersion: pocketid.internal/v1alpha1
@@ -21,8 +22,6 @@ metadata:
     namespace: gameplane
 spec:
     friendlyName: Gameplane
-    allowedOIDCClients:
-        - name: gameplane
     customClaims:
         - key: gameplane
           value: viewer

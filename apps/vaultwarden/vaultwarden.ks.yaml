@@ -10,6 +10,8 @@ spec:
     dependsOn:
         - name: cloudnative-pg
           namespace: cnpg
+        - name: operator
+          namespace: pocket-id
     sourceRef:
         kind: GitRepository
         name: flux-system

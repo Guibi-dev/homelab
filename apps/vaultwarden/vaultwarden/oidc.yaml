@@ -1,0 +1,23 @@
+apiVersion: pocketid.internal/v1alpha1
+kind: PocketIDOIDCClient
+metadata:
+    name: vaultwarden
+    namespace: vaultwarden
+spec:
+    name: Vaultwarden
+    pkceEnabled: true
+    launchUrl: https://vault.guibi.dev
+    callbackUrls:
+        - https://vault.guibi.dev/identity/connect/oidc-signin
+    allowedUserGroups:
+        - groupName: admin
+        - groupName: vaultwarden
+
+---
+apiVersion: pocketid.internal/v1alpha1
+kind: PocketIDUserGroup
+metadata:
+    name: vaultwarden
+    namespace: vaultwarden
+spec:
+    friendlyName: Vaultwarden

@@ -4,7 +4,6 @@ metadata:
     name: tranquil-pds
     namespace: tranquil-pds
 spec:
-    # Keep the SeaweedFS grants in cnpg and seaweed.
     interval: 10m
     timeout: 5m
     dependsOn:
@@ -12,6 +11,8 @@ spec:
           namespace: cnpg
         - name: seaweed
           namespace: seaweed
+        - name: operator
+          namespace: pocket-id
     sourceRef:
         kind: GitRepository
         name: flux-system

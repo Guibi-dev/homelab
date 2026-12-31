@@ -7,6 +7,9 @@ spec:
     targetNamespace: apps
     interval: 10m
     timeout: 5m
+    dependsOn:
+        - name: operator
+          namespace: pocket-id
     sourceRef:
         kind: GitRepository
         name: flux-system
