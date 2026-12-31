@@ -1,0 +1,16 @@
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+    name: actual-budget
+    namespace: actual-budget
+spec:
+    targetNamespace: actual-budget
+    interval: 10m
+    timeout: 5m
+    sourceRef:
+        kind: GitRepository
+        name: flux-system
+        namespace: flux-system
+    path: ./apps/actual-budget/actual-budget
+    prune: true
+    wait: false

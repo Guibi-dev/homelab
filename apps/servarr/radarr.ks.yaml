@@ -1,0 +1,18 @@
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+    name: radarr
+    namespace: servarr
+spec:
+    targetNamespace: servarr
+    interval: 10m
+    timeout: 5m
+    dependsOn:
+        - name: shared
+    sourceRef:
+        kind: GitRepository
+        name: flux-system
+        namespace: flux-system
+    path: ./apps/servarr/radarr
+    prune: true
+    wait: false

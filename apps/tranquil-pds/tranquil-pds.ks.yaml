@@ -1,0 +1,21 @@
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+    name: tranquil-pds
+    namespace: tranquil-pds
+spec:
+    # Keep the SeaweedFS grants in cnpg and seaweed.
+    interval: 10m
+    timeout: 5m
+    dependsOn:
+        - name: cloudnative-pg
+          namespace: cnpg
+        - name: seaweed
+          namespace: seaweed
+    sourceRef:
+        kind: GitRepository
+        name: flux-system
+        namespace: flux-system
+    path: ./apps/tranquil-pds/tranquil-pds
+    prune: true
+    wait: false

@@ -10,14 +10,14 @@ My GitOps Kubernetes setup using FluxCD.
 
 The Git repository contains the following top directories:
 
-- **apps** dir contains Helm releases with a custom configuration per cluster
+- **apps** contains Flux Kustomizations grouped by namespace
 - **infrastructure** dir contains common infra tools such as ingress-nginx and cert-manager
 - **clusters** dir contains the Flux configuration per cluster
 
 ```
 ├── apps
-│   ├── base
-│   ├── production
+│   ├── kustomization.yaml
+│   └── servarr
 ├── infrastructure
 │   ├── configs
 │   └── controllers
@@ -27,25 +27,26 @@ The Git repository contains the following top directories:
 
 ### Applications
 
-The apps configuration is structured into:
-
-- **apps/base/** dir contains namespaces and Helm release definitions
-- **apps/production/** dir contains the production Helm release values
+Each application has a Flux `<app>.ks.yaml` next to its manifest directory.
+The namespace index lists the applications and creates the namespace unless infrastructure already manages it.
+Flux automatically includes the manifests inside each application directory.
+Keep the Flux resource outside that directory so it cannot include itself.
+Gameplane uses an explicit `kustomization.yaml` for its OIDC callback replacement.
 
 ```
-./apps/
-├── base
-│   └── podinfo
-│       ├── kustomization.yaml
-│       ├── namespace.yaml
-│       ├── release.yaml
-│       └── repository.yaml
-├── production
-│   ├── kustomization.yaml
-│   └── podinfo-patch.yaml
+apps/servarr/
+├── kustomization.yaml
+├── namespace.yaml
+├── radarr.ks.yaml
+└── radarr/
+    ├── deployment.yaml
+    ├── ingress.yaml
+    └── service.yaml
 ```
 
-This allows production environments to apply custom patches.
+Run `flux get kustomizations -A` to see individual reconciliation results.
+After the first sync, verify that all applications own their resources before
+re-enabling pruning on the parent in `clusters/production/apps.yaml`.
 
 ## Setup
 

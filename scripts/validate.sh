@@ -23,6 +23,7 @@
 # - yq v4.34
 # - kustomize v5.3
 # - kubeconform v0.6
+# - flux
 
 set -o errexit
 set -o pipefail
@@ -53,6 +54,12 @@ find ./clusters -maxdepth 2 -type f -name '*.yaml' -print0 | while IFS= read -r 
       exit 1
     fi
 done
+
+echo "INFO - Validating applications with Flux"
+flux build kustomization apps --dry-run --recursive --path ./apps \
+  --kustomization-file ./clusters/production/apps.yaml \
+  --local-sources GitRepository/flux-system/flux-system=. | \
+  kubeconform "${kubeconform_flags[@]}" "${kubeconform_config[@]}"
 
 echo "INFO - Validating kustomize overlays"
 find . -type f -name $kustomize_config -print0 | while IFS= read -r -d $'\0' file;

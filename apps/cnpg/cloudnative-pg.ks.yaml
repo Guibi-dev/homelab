@@ -1,0 +1,16 @@
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+    name: cloudnative-pg
+    namespace: cnpg
+spec:
+    targetNamespace: cnpg
+    interval: 10m
+    timeout: 5m
+    sourceRef:
+        kind: GitRepository
+        name: flux-system
+        namespace: flux-system
+    path: ./apps/cnpg/cloudnative-pg
+    prune: true
+    wait: true
