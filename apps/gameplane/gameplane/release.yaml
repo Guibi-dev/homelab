@@ -8,6 +8,7 @@ spec:
     chart:
         spec:
             chart: gameplane
+            version: "0.7.0"
             sourceRef:
                 kind: HelmRepository
                 name: gameplane-repo
@@ -49,6 +50,7 @@ spec:
 
         api:
             replicas: 1
+            accessResetCheckpoint: "86af357439936e866f361bc3dd6a9b122bd64ee952db07fb0437f5def0dad5e9"
             postgresHA:
                 enabled: false
             db:
