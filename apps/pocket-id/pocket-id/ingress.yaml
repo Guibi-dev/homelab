@@ -15,7 +15,7 @@ spec:
                 port: 1411
                 scheme: http
     tls:
-        secretName: tls-certificate
+        secretName: tls-guibi.dev
 
 ---
 apiVersion: cert-manager.io/v1
