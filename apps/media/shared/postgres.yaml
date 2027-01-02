@@ -21,8 +21,8 @@ spec:
 
     bootstrap:
         initdb:
-            database: media
-            owner: media
+            database: servarr
+            owner: servarr
 
     storage:
         size: 2Gi
