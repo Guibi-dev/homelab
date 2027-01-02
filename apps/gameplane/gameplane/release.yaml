@@ -20,6 +20,13 @@ spec:
     postRenderers:
         - kustomize:
               patches:
+                  # Gameplane 0.7.0 hardcodes the TLS secret in its Ingress templates.
+                  - target:
+                        kind: Ingress
+                    patch: |
+                        - op: replace
+                          path: /spec/tls/0/secretName
+                          value: tls-guibi.dev
                   - target:
                         kind: NetworkPolicy
                         name: allow-backup-restore-egress
@@ -117,17 +124,3 @@ spec:
             className: traefik
             host: mc.guibi.dev
             tls: true
-
----
-apiVersion: cert-manager.io/v1
-kind: Certificate
-metadata:
-    name: tls-guibi.dev
-    namespace: gameplane
-spec:
-    secretName: gameplane-tls
-    issuerRef:
-        name: issuer-guibi.dev
-        kind: ClusterIssuer
-    dnsNames:
-        - mc.guibi.dev

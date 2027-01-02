@@ -34,7 +34,7 @@ spec:
 
             tls:
                 enabled: true
-                secretName: tls-certificate
+                secretName: tls-guibi.dev
 
         opencloud:
             config:
@@ -130,18 +130,3 @@ spec:
             annotations:
                 traefik.ingress.kubernetes.io/router.entrypoints: websecure
                 traefik.ingress.kubernetes.io/router.tls: "true"
-
----
-apiVersion: cert-manager.io/v1
-kind: Certificate
-metadata:
-    name: tls-certificate
-    namespace: opencloud
-spec:
-    secretName: tls-guibi.dev
-    issuerRef:
-        name: issuer-guibi.dev
-        kind: ClusterIssuer
-    dnsNames:
-        - cloud.guibi.dev
-        - collabora.guibi.dev

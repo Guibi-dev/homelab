@@ -16,17 +16,3 @@ spec:
                 scheme: http
     tls:
         secretName: tls-guibi.dev
-
----
-apiVersion: cert-manager.io/v1
-kind: Certificate
-metadata:
-    name: tls-certificate
-    namespace: pocket-id
-spec:
-    secretName: tls-guibi.dev
-    issuerRef:
-        name: issuer-guibi.dev
-        kind: ClusterIssuer
-    dnsNames:
-        - auth.guibi.dev

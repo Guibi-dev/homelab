@@ -15,18 +15,4 @@ spec:
                 port: 8123
                 scheme: http
     tls:
-        secretName: tls-certificate
-
----
-apiVersion: cert-manager.io/v1
-kind: Certificate
-metadata:
-    name: tls-certificate
-    namespace: home-assistant
-spec:
-    secretName: tls-guibi.dev
-    issuerRef:
-        name: issuer-guibi.dev
-        kind: ClusterIssuer
-    dnsNames:
-        - hass.guibi.dev
+        secretName: tls-guibi.dev
