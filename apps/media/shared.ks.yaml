@@ -4,7 +4,6 @@ metadata:
     name: shared
     namespace: media
 spec:
-    targetNamespace: media
     interval: 10m
     timeout: 5m
     dependsOn:
