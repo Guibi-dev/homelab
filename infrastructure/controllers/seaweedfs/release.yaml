@@ -21,6 +21,7 @@ spec:
             - pocket-id
             - seaweed
             - servarr
+            - media
             - tranquil-pds
             - vaultwarden
         webhook:

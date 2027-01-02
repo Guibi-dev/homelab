@@ -17,7 +17,6 @@ The Git repository contains the following top directories:
 ```
 ├── apps
 │   ├── kustomization.yaml
-│   └── servarr
 ├── infrastructure
 │   ├── configs
 │   └── controllers
@@ -34,14 +33,25 @@ Keep the Flux resource outside that directory so it cannot include itself.
 Gameplane uses an explicit `kustomization.yaml` for its OIDC callback replacement.
 
 ```
-apps/servarr/
+apps/media/
 ├── kustomization.yaml
 ├── namespace.yaml
-├── radarr.ks.yaml
-└── radarr/
-    ├── deployment.yaml
-    ├── ingress.yaml
-    └── service.yaml
+├── jellyfin.ks.yaml
+├── jellyfin/
+├── seerr.ks.yaml
+├── seerr/
+├── servarr/
+│   ├── kustomization.yaml
+│   ├── prowlarr.ks.yaml
+│   ├── prowlarr/
+│   ├── radarr.ks.yaml
+│   ├── radarr/
+│   ├── sonarr.ks.yaml
+│   ├── sonarr/
+│   ├── transmission.ks.yaml
+│   └── transmission/
+├── shared.ks.yaml
+└── shared/
 ```
 
 Run `flux get kustomizations -A` to see individual reconciliation results.

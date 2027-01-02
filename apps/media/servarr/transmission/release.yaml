@@ -1,0 +1,37 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+    name: transmission
+    namespace: media
+spec:
+    releaseName: transmission
+    chart:
+        spec:
+            chart: transmission
+            sourceRef:
+                kind: HelmRepository
+                name: servarr-repo
+                namespace: media
+    interval: 50m
+    install:
+        remediation:
+            retries: 3
+
+    values:
+        deployment:
+            container:
+                livenessProbe:
+                    timeoutSeconds: 5
+                readinessProbe:
+                    timeoutSeconds: 5
+            volumes:
+                downloads:
+                    persistentVolumeClaim:
+                        claimName: transmission-download-pvc
+
+        secrets:
+            - name: rpcPassword
+              value: 46913a88e825a3f4b612699c67964cbe
+
+        ingress:
+            enabled: false

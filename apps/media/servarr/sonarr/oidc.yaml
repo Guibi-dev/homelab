@@ -1,0 +1,15 @@
+apiVersion: pocketid.internal/v1alpha1
+kind: PocketIDOIDCClient
+metadata:
+    name: sonarr
+    namespace: media
+spec:
+    name: Sonarr
+    pkceEnabled: true
+    launchUrl: https://srv.guibi.dev/sonarr
+    callbackUrls:
+        - https://srv.guibi.dev/sonarr/oauth/callback
+    logoutCallbackUrls:
+        - https://srv.guibi.dev/sonarr
+    allowedUserGroups:
+        - groupName: admin

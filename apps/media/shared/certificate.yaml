@@ -1,0 +1,14 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+    name: tls-certificate
+    namespace: media
+spec:
+    secretName: tls-guibi.dev
+    issuerRef:
+        name: issuer-guibi.dev
+        kind: ClusterIssuer
+    dnsNames:
+        - srv.guibi.dev
+        - seerr.guibi.dev
+        - jellyfin.guibi.dev

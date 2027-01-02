@@ -1,0 +1,15 @@
+apiVersion: pocketid.internal/v1alpha1
+kind: PocketIDOIDCClient
+metadata:
+    name: prowlarr
+    namespace: media
+spec:
+    name: Prowlarr
+    pkceEnabled: true
+    launchUrl: https://srv.guibi.dev/prowlarr
+    callbackUrls:
+        - https://srv.guibi.dev/prowlarr/oauth/callback
+    logoutCallbackUrls:
+        - https://srv.guibi.dev/prowlarr
+    allowedUserGroups:
+        - groupName: admin

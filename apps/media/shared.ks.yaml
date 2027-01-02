@@ -1,0 +1,19 @@
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+    name: shared
+    namespace: media
+spec:
+    targetNamespace: media
+    interval: 10m
+    timeout: 5m
+    dependsOn:
+        - name: cloudnative-pg
+          namespace: cnpg
+    sourceRef:
+        kind: GitRepository
+        name: flux-system
+        namespace: flux-system
+    path: ./apps/media/shared
+    prune: true
+    wait: true

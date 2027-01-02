@@ -1,0 +1,42 @@
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+    name: prowlarr-ingress
+    namespace: media
+spec:
+    entryPoints:
+        - websecure
+    routes:
+        - match: Host(`srv.guibi.dev`) && PathPrefix(`/prowlarr`)
+          kind: Rule
+          middlewares:
+              - name: prowlarr-oidc-auth
+                namespace: media
+          services:
+              - name: prowlarr
+                namespace: media
+                port: 9696
+                scheme: http
+    tls:
+        secretName: tls-guibi.dev
+
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+    name: prowlarr-oidc-auth
+    namespace: media
+spec:
+    plugin:
+        traefikoidc:
+            providerURL: urn:k8s:secret:prowlarr-oidc-credentials:issuer_url
+            scopes: [groups]
+            clientID: urn:k8s:secret:prowlarr-oidc-credentials:client_id
+            clientSecret: urn:k8s:secret:prowlarr-oidc-credentials:client_secret
+            enablePKCE: true
+            cookiePrefix: _oidc_prowlarr_
+            sessionEncryptionKey: urn:k8s:secret:oidc-sessions:prowlarr
+            callbackURL: /prowlarr/oauth/callback
+            logoutURL: /prowlarr/oauth/logout
+            postLogoutRedirectURI: /prowlarr
+            allowedRolesAndGroups: [admin]

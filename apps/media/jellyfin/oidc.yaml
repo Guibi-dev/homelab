@@ -1,0 +1,14 @@
+apiVersion: pocketid.internal/v1alpha1
+kind: PocketIDOIDCClient
+metadata:
+    name: jellyfin
+    namespace: media
+spec:
+    name: Jellyfin
+    launchUrl: https://jellyfin.guibi.dev
+    callbackUrls:
+        - https://jellyfin.guibi.dev/sso/OID/redirect/pocketid
+    pkceEnabled: true
+    allowedUserGroups:
+        - groupName: admin
+        - groupName: media
